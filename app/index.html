@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Suomen opiskelijaravintolat ja niiden päivittäiset sekä viikoittaiset ruokalistat. Löydä lähin edullinen opiskelijalounas."
+    />
+    <title>Opiskelijaravintolat | Päivän ja viikon lounaslistat</title>
+
+    <!-- Sivuston favicon-ikoni -->
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="icon" href="assets/icons/app_logo.svg" type="image/svg+xml" />
+
+    <!-- Sovelluksen tyylitiedostot (Mobile First) -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <!-- Sisäinen SVG-ikonisprite pienille käyttöliittymäikoneille -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="svg-sprite"
+      aria-hidden="true"
+    >
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+        ></path>
+      </symbol>
+
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <polyline
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          points="6 9 12 15 18 9"
+        ></polyline>
+      </symbol>
+
+      <symbol id="icon-compass" viewBox="0 0 24 24">
+        <polygon
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          points="3 11 22 2 13 21 11 13 3 11"
+        ></polygon>
+      </symbol>
+
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+        ></path>
+      </symbol>
+    </svg>
+
+    <!-- 1. Yläpalkki (Header) -->
+    <header class="app-header">
+      <div class="container header-content">
+        <a href="#top" class="brand" aria-label="Opiskelijaravintolat - Etusivu">
+          <img
+            src="assets/icons/app_logo.svg"
+            alt=""
+            class="brand-icon"
+            width="28"
+            height="28"
+            aria-hidden="true"
+          />
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="brandTitle"
+              >Opiskelijaravintolat</span
+            >
+            <span class="brand-subtitle" data-i18n="brandSubtitle"
+              >Löydä päivän ja viikon ruokalistat</span
+            >
+          </div>
+        </a>
+
+        <nav class="header-actions" aria-label="Käyttäjätoiminnot">
+          <!-- Teemakytkin (Vaalea / Tumma tila) -->
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="theme-toggle"
+            aria-label="Vaihda teemaa (tumma/vaalea)"
+            title="Vaihda teemaa"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <!-- Kielen valinta (Suomi / Englanti) -->
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            id="lang-toggle"
+            aria-label="Vaihda kieli englanniksi"
+          >
+            <img
+              src="assets/icons/uk_flag_round.svg"
+              alt=""
+              class="flag-icon"
+              id="lang-flag"
+              width="18"
+              height="18"
+            />
+            <span id="lang-label">EN</span>
+          </button>
+
+          <!-- Kirjautumisnappi (näytetään kun käyttäjä ei ole kirjautunut) -->
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            id="btn-open-auth"
+            data-i18n="loginBtn"
+          >
+            Kirjaudu
+          </button>
+
+          <!-- Profiilipainike (näytetään kun käyttäjä on kirjautunut) -->
+          <button
+            type="button"
+            class="user-profile-btn is-hidden"
+            id="btn-open-profile"
+            aria-label="Oma profiili"
+            title="Oma profiili"
+          >
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+              alt=""
+              class="user-avatar-sm is-hidden"
+              id="header-avatar-img"
+              width="26"
+              height="26"
+            />
+            <svg
+              class="user-avatar-sm"
+              id="header-avatar-fallback"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <use href="#icon-user"></use>
+            </svg>
+            <span class="user-name" id="header-user-name"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 2. Haku- ja suodatusosio -->
+    <search class="search-section" id="top">
+      <div class="container">
+        <form class="search-form" id="search-form">
+          <!-- Vapaatekstihaku -->
+          <div class="search-input-wrapper">
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              class="search-input"
+              id="search-input"
+              name="q"
+              placeholder="Etsi ravintolaa nimellä tai osoitteella..."
+              aria-label="Etsi ravintolaa"
+            />
+          </div>
+
+          <!-- Suodattimet -->
+          <div class="filters-row">
+            <select
+              class="filter-select"
+              id="city-select"
+              aria-label="Suodata kaupungin mukaan"
+            >
+              <option value="">Kaikki kaupungit</option>
+            </select>
+
+            <select
+              class="filter-select"
+              id="company-select"
+              aria-label="Suodata palveluntarjoajan mukaan"
+            >
+              <option value="">Kaikki ketjut</option>
+            </select>
+
+            <div class="filter-actions">
+              <label class="checkbox-label" for="fav-only">
+                <input type="checkbox" id="fav-only" />
+                <span data-i18n="favOnly">Vain suosikki</span>
+              </label>
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="btn-nearest"
+                title="Paikanna lähin ravintola selaimen sijainnilla"
+              >
+                <img
+                  src="assets/icons/map_icon.svg"
+                  alt=""
+                  class="icon-inline"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                />
+                <span data-i18n="nearestBtn">Lähin minua</span>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                id="btn-toggle-map"
+                aria-expanded="true"
+                aria-controls="map-section"
+                data-i18n="hideMap"
+              >
+                Piilota kartta
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Hakutulosten määrä ja lajittelutila -->
+        <div class="results-meta">
+          <p id="results-count">Ladataan ravintoloita...</p>
+          <span id="results-sort-info"></span>
+        </div>
+      </div>
+    </search>
+
+    <!-- 3. Pääsisältöalue -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Interaktiivinen karttaosio -->
+        <section class="map-section" id="map-section" aria-label="Ravintolakartta">
+          <div class="map-header">
+            <h2 class="map-title" data-i18n="mapTitle">Ravintolat kartalla</h2>
+            <div class="map-legend">
+              <span class="legend-item">
+                <span class="legend-dot legend-dot--default"></span>
+                <span data-i18n="legendRestaurant">Ravintola</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot legend-dot--nearest"></span>
+                <span data-i18n="legendNearest">Lähin</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot legend-dot--favorite"></span>
+                <span data-i18n="legendFavorite">Suosikki</span>
+              </span>
+            </div>
+          </div>
+          <div
+            class="map-container"
+            id="restaurant-map"
+            role="region"
+            aria-label="Suomen opiskelijaravintolat kartalla"
+          ></div>
+        </section>
+
+        <div class="section-header">
+          <h1 class="section-title" data-i18n="mainTitle">
+            Opiskelijaravintolat
+          </h1>
+          <p class="section-desc" data-i18n="mainDesc">
+            Valitse ravintola nähdäksesi tämän päivän lounaan tai koko viikon
+            ruokalistan.
+          </p>
+        </div>
+
+        <!-- Ravintolakorttien ruudukko (täytetään JavaScriptillä) -->
+        <div
+          class="restaurant-grid"
+          id="restaurants-container"
+          aria-live="polite"
+        ></div>
+      </div>
+    </main>
+
+    <!-- 4. Dialogit ja modaalit -->
+
+    <!-- 4.1 Ruokalistamodaali (Päivän lounas ja Koko viikko) -->
+    <dialog id="menu-dialog" aria-labelledby="menu-dialog-title">
+      <div class="dialog-container">
+        <header class="dialog-header">
+          <div>
+            <h2 class="dialog-title" id="menu-dialog-title">Ravintola</h2>
+            <div class="dialog-subtitle-row">
+              <span class="badge badge-company" id="menu-dialog-company"></span>
+              <span
+                class="dialog-address"
+                id="menu-dialog-address"
+              ></span>
+            </div>
+          </div>
+          <form method="dialog">
+            <button
+              class="btn-close"
+              type="submit"
+              aria-label="Sulje ruokalista"
+            >
+              ✕
+            </button>
+          </form>
+        </header>
+
+        <div class="dialog-body">
+          <div class="menu-tabs" role="tablist" aria-label="Ruokalistanäkymä">
+            <button
+              type="button"
+              class="menu-tab-btn is-active"
+              id="tab-btn-today"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-today"
+              data-menu-tab="today"
+              data-i18n="tabToday"
+            >
+              Päivän lounas
+            </button>
+            <button
+              type="button"
+              class="menu-tab-btn"
+              id="tab-btn-week"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-week"
+              data-menu-tab="week"
+              data-i18n="tabWeek"
+            >
+              Koko viikko
+            </button>
+          </div>
+
+          <section
+            class="menu-panel"
+            id="panel-today"
+            role="tabpanel"
+            aria-labelledby="tab-btn-today"
+          ></section>
+
+          <section
+            class="menu-panel is-hidden"
+            id="panel-week"
+            role="tabpanel"
+            aria-labelledby="tab-btn-week"
+          ></section>
+        </div>
+
+        <footer class="dialog-footer">
+          <form method="dialog">
+            <button
+              class="btn btn-secondary"
+              type="submit"
+              data-i18n="closeBtn"
+            >
+              Sulje
+            </button>
+          </form>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- 4.2 Kirjautumis- ja rekisteröitymismodaali -->
+    <dialog id="auth-dialog" aria-labelledby="auth-dialog-title">
+      <div class="dialog-container">
+        <header class="dialog-header">
+          <h2
+            class="dialog-title"
+            id="auth-dialog-title"
+            data-i18n="authTitle"
+          >
+            Kirjaudu tai luo tili
+          </h2>
+          <form method="dialog">
+            <button
+              class="btn-close"
+              type="submit"
+              aria-label="Sulje kirjautuminen"
+            >
+              ✕
+            </button>
+          </form>
+        </header>
+
+        <div class="dialog-body">
+          <div class="menu-tabs" role="tablist" aria-label="Tilin valinta">
+            <button
+              type="button"
+              class="menu-tab-btn is-active"
+              id="auth-tab-login"
+              role="tab"
+              aria-selected="true"
+              aria-controls="login-form"
+              data-auth-tab="login"
+              data-i18n="loginTab"
+            >
+              Kirjaudu sisään
+            </button>
+            <button
+              type="button"
+              class="menu-tab-btn"
+              id="auth-tab-register"
+              role="tab"
+              aria-selected="false"
+              aria-controls="register-form"
+              data-auth-tab="register"
+              data-i18n="registerTab"
+            >
+              Luo uusi tili
+            </button>
+          </div>
+
+          <!-- Palauteviesti lomakkeelle -->
+          <p class="form-feedback is-hidden" id="auth-feedback" role="alert"></p>
+
+          <!-- Kirjautumislomake -->
+          <form id="login-form">
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="login-username"
+                data-i18n="usernameLabel"
+                >Käyttäjätunnus</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                id="login-username"
+                name="username"
+                required
+                minlength="3"
+                autocomplete="username"
+                placeholder="esim. opiskelija123"
+              />
+            </div>
+
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="login-password"
+                data-i18n="passwordLabel"
+                >Salasana</label
+              >
+              <input
+                type="password"
+                class="form-input"
+                id="login-password"
+                name="password"
+                required
+                minlength="4"
+                autocomplete="current-password"
+                placeholder="••••••••"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-full btn-submit-space"
+              id="btn-login-submit"
+              data-i18n="loginSubmit"
+            >
+              Kirjaudu sisään
+            </button>
+          </form>
+
+          <!-- Rekisteröitymislomake -->
+          <form id="register-form" class="is-hidden">
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="register-username"
+                data-i18n="usernameLabel"
+                >Käyttäjätunnus</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                id="register-username"
+                name="username"
+                required
+                minlength="3"
+                autocomplete="username"
+                placeholder="esim. opiskelija123"
+              />
+              <span class="form-help" id="username-availability"></span>
+            </div>
+
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="register-email"
+                data-i18n="emailLabel"
+                >Sähköpostiosoite</label
+              >
+              <input
+                type="email"
+                class="form-input"
+                id="register-email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="etunimi.sukunimi@metropolia.fi"
+              />
+            </div>
+
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="register-password"
+                data-i18n="passwordLabel"
+                >Salasana</label
+              >
+              <input
+                type="password"
+                class="form-input"
+                id="register-password"
+                name="password"
+                required
+                minlength="5"
+                autocomplete="new-password"
+                placeholder="Vähintään 5 merkkiä"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-full btn-submit-space"
+              id="btn-register-submit"
+              data-i18n="registerSubmit"
+            >
+              Luo käyttäjätili
+            </button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 4.3 Käyttäjän profiilimodaali -->
+    <dialog id="profile-dialog" aria-labelledby="profile-dialog-title">
+      <div class="dialog-container">
+        <header class="dialog-header">
+          <h2
+            class="dialog-title"
+            id="profile-dialog-title"
+            data-i18n="profileTitle"
+          >
+            Käyttäjäprofiili
+          </h2>
+          <form method="dialog">
+            <button
+              class="btn-close"
+              type="submit"
+              aria-label="Sulje profiili"
+            >
+              ✕
+            </button>
+          </form>
+        </header>
+
+        <div class="dialog-body">
+          <p
+            class="form-feedback is-hidden"
+            id="profile-feedback"
+            role="status"
+          ></p>
+
+          <!-- Profiilikuvan lataus -->
+          <div class="avatar-upload-section">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+              alt="Käyttäjän profiilikuva"
+              class="avatar-preview-lg is-hidden"
+              id="profile-avatar-img"
+              width="64"
+              height="64"
+            />
+            <svg
+              class="avatar-preview-lg"
+              id="profile-avatar-fallback"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <use href="#icon-user"></use>
+            </svg>
+            <div class="avatar-upload-controls">
+              <label
+                class="form-label"
+                for="avatar-input"
+                data-i18n="avatarLabel"
+                >Vaihda profiilikuva</label
+              >
+              <input
+                type="file"
+                id="avatar-input"
+                accept="image/*"
+                class="form-help"
+              />
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="btn-upload-avatar"
+                data-i18n="uploadAvatarBtn"
+              >
+                Lataa kuva
+              </button>
+            </div>
+          </div>
+
+          <!-- Omien tietojen päivityslomake -->
+          <form id="profile-form">
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="profile-username"
+                data-i18n="usernameLabel"
+                >Käyttäjätunnus</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                id="profile-username"
+                name="username"
+                required
+                minlength="3"
+              />
+            </div>
+
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="profile-email"
+                data-i18n="emailLabel"
+                >Sähköpostiosoite</label
+              >
+              <input
+                type="email"
+                class="form-input"
+                id="profile-email"
+                name="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="profile-fav"
+                data-i18n="favRestaurantLabel"
+                >Oletussuosikkiravintola</label
+              >
+              <select class="filter-select" id="profile-fav" name="favouriteRestaurant">
+                <option value="">Ei suosikkia</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label
+                class="form-label"
+                for="profile-password"
+                data-i18n="newPasswordLabel"
+                >Uusi salasana (valinnainen)</label
+              >
+              <input
+                type="password"
+                class="form-input"
+                id="profile-password"
+                name="password"
+                minlength="5"
+                autocomplete="new-password"
+                placeholder="Jätä tyhjäksi jos et halua vaihtaa"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-full btn-submit-space"
+              id="btn-save-profile"
+              data-i18n="saveProfileBtn"
+            >
+              Tallenna muutokset
+            </button>
+          </form>
+
+          <hr class="dialog-divider" />
+
+          <div class="profile-footer-actions">
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm btn-full"
+              id="btn-logout"
+              data-i18n="logoutBtn"
+            >
+              Kirjaudu ulos
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-danger btn-sm btn-full"
+              id="btn-delete-account"
+              data-i18n="deleteAccountBtn"
+            >
+              Poista käyttäjätili
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Ilmoitukset (Toast) -->
+    <div
+      class="toast-container"
+      id="toast-container"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <!-- 5. Alapalkki (Footer) -->
+    <footer class="app-footer">
+      <div class="container footer-content">
+        <div>
+          <p>
+            <strong>TX00EY23 Web-sovelluskehitys</strong> | Metropolia
+            Ammattikorkeakoulu
+          </p>
+          <p class="footer-meta">
+            <span data-i18n="dataSource">Tietolähde:</span>
+            <a
+              href="https://media2.edu.metropolia.fi/restaurant"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Metropolia Student Restaurants API</a
+            >
+          </p>
+          <p class="footer-meta">
+            <span data-i18n="iconsSource">Ikonit:</span>
+            <a
+              href="https://iconscout.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >IconScout</a
+            >
+          </p>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#search-input" data-i18n="toSearch">Hakuun</a></li>
+          <li>
+            <a href="#restaurants-container" data-i18n="toRestaurants"
+              >Ravintoloihin</a
+            >
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Sovelluslogiikka (ES-moduuli) -->
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

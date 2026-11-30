@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="heart">
+  <path fill="none" stroke="#94a3b8" stroke-linecap="round" stroke-linejoin="round" stroke-width="20" d="M128,216S28,160,28,92A52,52,0,0,1,128,72l0,0A52,52,0,0,1,228,92C228,160,128,216,128,216Z"/>
+</svg>
