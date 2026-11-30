@@ -1,7 +1,5 @@
 // Interaktiivinen Leaflet-kartta ravintoloiden näyttämiseen
 
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import {DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM} from './config.js';
 import {t} from './i18n.js';
 import {cleanText, formatDistance} from './utils.js';
@@ -10,8 +8,14 @@ let mapInstance = null;
 let markersLayer = null;
 let userMarker = null;
 
+// Palauttaa sivulle ladatun Leaflet-kirjaston
+function getLeaflet() {
+  return window.L || null;
+}
+
 // Luo tyylitellyn karttamerkin ilman ulkoisia PNG-tiedostoja
 function createMarkerIcon(variant) {
+  const L = getLeaflet();
   let className = 'map-marker';
   let size = 16;
 
@@ -83,6 +87,11 @@ function createPopupContent(restaurant, lang, onOpenMenu) {
 
 // Alustaa kartan annettuun HTML-elementtiin
 export function initMap(containerId) {
+  const L = getLeaflet();
+  if (!L) {
+    return null;
+  }
+
   if (mapInstance) {
     return mapInstance;
   }
@@ -107,7 +116,8 @@ export function updateMapMarkers({
   lang,
   onOpenMenu,
 }) {
-  if (!mapInstance || !markersLayer) {
+  const L = getLeaflet();
+  if (!L || !mapInstance || !markersLayer) {
     return;
   }
 

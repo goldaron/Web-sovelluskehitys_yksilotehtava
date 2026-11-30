@@ -1,13 +1,5 @@
 // Käyttöliittymän rakentaminen ja päivittäminen DOM-rajapinnalla
 
-import fiFlagUrl from '../assets/icons/finland_flag_round.svg';
-import glutenFreeIconUrl from '../assets/icons/gluten-free.svg';
-import heartFillIconUrl from '../assets/icons/heart-fill.svg';
-import heartIconUrl from '../assets/icons/heart.svg';
-import lactoseFreeIconUrl from '../assets/icons/lactose-free.svg';
-import mapIconUrl from '../assets/icons/map_icon.svg';
-import ukFlagUrl from '../assets/icons/uk_flag_round.svg';
-import veganIconUrl from '../assets/icons/vegan.svg';
 import {EMPTY_OBJECT_ID} from './config.js';
 import {t} from './i18n.js';
 import {
@@ -20,6 +12,19 @@ import {
   normalizeDiets,
   parsePrice,
 } from './utils.js';
+
+// Muodostaa ikonikuvien polut suhteessa tähän moduuliin (toimii ilman bundlaajaa)
+const getIconUrl = (filename) =>
+  new URL(`../assets/icons/${filename}`, import.meta.url).href;
+
+const fiFlagUrl = getIconUrl('finland_flag_round.svg');
+const glutenFreeIconUrl = getIconUrl('gluten-free.svg');
+const heartFillIconUrl = getIconUrl('heart-fill.svg');
+const heartIconUrl = getIconUrl('heart.svg');
+const lactoseFreeIconUrl = getIconUrl('lactose-free.svg');
+const mapIconUrl = getIconUrl('map_icon.svg');
+const ukFlagUrl = getIconUrl('uk_flag_round.svg');
+const veganIconUrl = getIconUrl('vegan.svg');
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
